@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина про цифры 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffb3d9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            border: 5px solid #ff69b4;
+        }
+
+        h1 {
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .question-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .objects-display {
+            font-size: 3em;
+            margin: 30px 0;
+            letter-spacing: 10px;
+            line-height: 1.5;
+        }
+
+        .math-problem {
+            font-size: 3em;
+            color: #ff1493;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 150px;
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            outline: none;
+            font-family: inherit;
+            margin: 20px 0;
+        }
+
+        input[type="number"]:focus {
+            border-color: #ff1493;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .back-btn {
+            background: #ddd;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: inherit;
+            margin: 10px;
+        }
+
+        .back-btn:hover {
+            background: #ccc;
+        }
+
+        .feedback {
+            font-size: 1.5em;
+            margin: 20px 0;
+            min-height: 40px;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: #32cd32;
+        }
+
+        .incorrect {
+            color: #ff4500;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.3em;
+            color: #ff1493;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 15px;
+        }
+
+        .progress {
+            text-align: center;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .emoji-decoration {
+            text-align: center;
+            font-size: 2em;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌸 Викторина про цифры 🌸</h1>
+        
+        <!-- Главное меню -->
+        <div id="menu" class="section active">
+            <button class="menu-btn" onclick="startSection('counting')">1️⃣ Посчитать объекты</button>
+            <button class="menu-btn" onclick="startSection('addition')">2️⃣ Сложение чисел</button>
+            <button class="menu-btn" onclick="startSection('subtraction')">3️⃣ Вычитание чисел</button>
+            <div class="emoji-decoration">🦄 🌺 🎀 🍭 🌈</div>
+        </div>
+
+        <!-- Раздел 1: Подсчет объектов -->
+        <div id="counting" class="section">
+            <div class="progress">Вопрос <span id="counting-current">1</span> из 5</div>
+            <div class="question-container">
+                <p style="font-size: 1.3em; color: #ff69b4;">Сколько здесь предметов?</p>
+                <div id="counting-objects" class="objects-display"></div>
+                <input type="number" id="counting-answer" min="0" max="20">
+                <div>
+                    <button class="submit-btn" onclick="checkCounting()">Ответить ✨</button>
+                    <button class="back-btn" onclick="showMenu()">Назад</button>
+                </div>
+                <div id="counting-feedback" class="feedback"></div>
+            </div>
+            <div class="score">Счёт: <span id="counting-score">0</span></div>
+        </div>
+
+        <!-- Раздел 2: Сложение -->
+        <div id="addition" class="section">
+            <div class="progress">Вопрос <span id="addition-current">1</span> из 5</div>
+            <div class="question-container">
+                <p style="font-size: 1.3em; color: #ff69b4;">Реши пример:</p>
+                <div id="addition-problem" class="math-problem"></div>
+                <input type="number" id="addition-answer" min="0" max="18">
+                <div>
+                    <button class="submit-btn" onclick="checkAddition()">Ответить ✨</button>
+                    <button class="back-btn" onclick="showMenu()">Назад</button>
+                </div>
+                <div id="addition-feedback" class="feedback"></div>
+            </div>
+            <div class="score">Счёт: <span id="addition-score">0</span></div>
+        </div>
+
+        <!-- Раздел 3: Вычитание -->
+        <div id="subtraction" class="section">
+            <div class="progress">Вопрос <span id="subtraction-current">1</span> из 5</div>
+            <div class="question-container">
+                <p style="font-size: 1.3em; color: #ff69b4;">Реши пример:</p>
+                <div id="subtraction-problem" class="math-problem"></div>
+                <input type="number" id="subtraction-answer" min="0" max="9">
+                <div>
+                    <button class="submit-btn" onclick="checkSubtraction()">Ответить ✨</button>
+                    <button class="back-btn" onclick="showMenu()">Назад</button>
+                </div>
+                <div id="subtraction-feedback" class="feedback"></div>
+            </div>
+            <div class="score">Счёт: <span id="subtraction-score">0</span></div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные для каждого раздела
+        let countingState = { current: 1, score: 0, answer: 0 };
+        let additionState = { current: 1, score: 0, answer: 0 };
+        let subtractionState = { current: 1, score: 0, answer: 0 };
+
+        const emojis = ['🍎', '🌸', '⭐', '🦋', '🎈', '🍓', '🌼', '💖', '🍭', '🌟'];
+
+        function showMenu() {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('menu').classList.add('active');
+        }
+
+        function startSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            
+            if (section === 'counting') {
+                countingState = { current: 1, score: 0, answer: 0 };
+                updateCountingDisplay();
+                generateCountingQuestion();
+            } else if (section === 'addition') {
+                additionState = { current: 1, score: 0, answer: 0 };
+                updateAdditionDisplay();
+                generateAdditionQuestion();
+            } else if (section === 'subtraction') {
+                subtractionState = { current: 1, score: 0, answer: 0 };
+                updateSubtractionDisplay();
+                generateSubtractionQuestion();
+            }
+        }
+
+        // Раздел 1: Подсчет объектов
+        function generateCountingQuestion() {
+            const count = Math.floor(Math.random() * 10) + 1; // 1-10 объектов
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            countingState.answer = count;
+            
+            let objectsHTML = '';
+            for (let i = 0; i < count; i++) {
+                objectsHTML += emoji + ' ';
+                if ((i + 1) % 5 === 0 && i < count - 1) {
+                    objectsHTML += '<br>';
+                }
+            }
+            
+            document.getElementById('counting-objects').innerHTML = objectsHTML;
+            document.getElementById('counting-answer').value = '';
+            document.getElementById('counting-feedback').textContent = '';
+        }
+
+        function checkCounting() {
+            const userAnswer = parseInt(document.getElementById('counting-answer').value);
+            const feedback = document.getElementById('counting-feedback');
+            
+            if (userAnswer === countingState.answer) {
+                countingState.score++;
+                feedback.textContent = 'Правильно! Молодец! 🎉';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `Неверно. Правильный ответ: ${countingState.answer}`;
+                feedback.className = 'feedback incorrect';
+            }
+            
+            document.getElementById('counting-score').textContent = countingState.score;
+            
+            setTimeout(() => {
+                countingState.current++;
+                if (countingState.current > 5) {
+                    feedback.textContent = `Раздел завершен! Твой счёт: ${countingState.score} из 5 🌟`;
+                    setTimeout(() => showMenu(), 2000);
+                } else {
+                    updateCountingDisplay();
+                    generateCountingQuestion();
+                }
+            }, 1500);
+        }
+
+        function updateCountingDisplay() {
+            document.getElementById('counting-current').textContent = countingState.current;
+        }
+
+        // Раздел 2: Сложение
+        function generateAdditionQuestion() {
+            const num1 = Math.floor(Math.random() * 9) + 1; // 1-9
+            const num2 = Math.floor(Math.random() * 9) + 1; // 1-9
+            additionState.answer = num1 + num2;
+            
+            document.getElementById('addition-problem').textContent = `${num1} + ${num2} = ?`;
+            document.getElementById('addition-answer').value = '';
+            document.getElementById('addition-feedback').textContent = '';
+        }
+
+        function checkAddition() {
+            const userAnswer = parseInt(document.getElementById('addition-answer').value);
+            const feedback = document.getElementById('addition-feedback');
+            
+            if (userAnswer === additionState.answer) {
+                additionState.score++;
+                feedback.textContent = 'Правильно! Умничка! 🌟';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `Неверно. Правильный ответ: ${additionState.answer}`;
+                feedback.className = 'feedback incorrect';
+            }
+            
+            document.getElementById('addition-score').textContent = additionState.score;
+            
+            setTimeout(() => {
+                additionState.current++;
+                if (additionState.current > 5) {
+                    feedback.textContent = `Раздел завершен! Твой счёт: ${additionState.score} из 5 🌟`;
+                    setTimeout(() => showMenu(), 2000);
+                } else {
+                    updateAdditionDisplay();
+                    generateAdditionQuestion();
+                }
+            }, 1500);
+        }
+
+        function updateAdditionDisplay() {
+            document.getElementById('addition-current').textContent = additionState.current;
+        }
+
+        // Раздел 3: Вычитание
+        function generateSubtractionQuestion() {
+            const num1 = Math.floor(Math.random() * 9) + 1; // 1-9
+            const num2 = Math.floor(Math.random() * num1) + 0; // 0 до num1 (чтобы результат >= 0)
+            subtractionState.answer = num1 - num2;
+            
+            document.getElementById('subtraction-problem').textContent = `${num1} - ${num2} = ?`;
+            document.getElementById('subtraction-answer').value = '';
+            document.getElementById('subtraction-feedback').textContent = '';
+        }
+
+        function checkSubtraction() {
+            const userAnswer = parseInt(document.getElementById('subtraction-answer').value);
+            const feedback = document.getElementById('subtraction-feedback');
+            
+            if (userAnswer === subtractionState.answer) {
+                subtractionState.score++;
+                feedback.textContent = 'Правильно! Супер! 💖';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `Неверно. Правильный ответ: ${subtractionState.answer}`;
+                feedback.className = 'feedback incorrect';
+            }
+            
+            document.getElementById('subtraction-score').textContent = subtractionState.score;
+            
+            setTimeout(() => {
+                subtractionState.current++;
+                if (subtractionState.current > 5) {
+                    feedback.textContent = `Раздел завершен! Твой счёт: ${subtractionState.score} из 5 🌟`;
+                    setTimeout(() => showMenu(), 2000);
+                } else {
+                    updateSubtractionDisplay();
+                    generateSubtractionQuestion();
+                }
+            }, 1500);
+        }
+
+        function updateSubtractionDisplay() {
+            document.getElementById('subtraction-current').textContent = subtractionState.current;
+        }
+    </script>
+</body>
+</html>
